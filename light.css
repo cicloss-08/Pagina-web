@@ -1,0 +1,14 @@
+/* Tema claro */
+body.light-mode {
+  --fondo: #faf7f2;
+  --sidebar: #f1ebe3;
+  --tarjeta: #ffffff;
+  --borde: #dcd2c6;
+  --texto: #231d2b;
+  --suave: #63596e;
+  --acento: #7c3aed;
+  --codigo: #b45309;
+  --codigo-fondo: #f3ece2;
+  --hover: rgba(124, 58, 237, 0.08);
+  --btn-hover-txt: #ffffff;
+}

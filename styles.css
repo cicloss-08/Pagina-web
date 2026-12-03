@@ -1,0 +1,256 @@
+/* Tema oscuro por defecto */
+:root {
+  --fondo: #13111c;
+  --sidebar: #181424;
+  --tarjeta: #1c1829;
+  --borde: #332b4a;
+  --texto: #eae6f7;
+  --suave: #a39bb8;
+  --acento: #c084fc;
+  --codigo: #fbbf24;
+  --codigo-fondo: #0d0b14;
+  --hover: rgba(192, 132, 252, 0.14);
+  --btn-hover-txt: #13111c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.6;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Menú lateral izquierdo */
+aside {
+  width: 240px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--borde);
+  padding: 28px 18px;
+  position: fixed;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: monospace;
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: var(--acento);
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--borde);
+}
+
+aside ul {
+  list-style: none;
+}
+
+aside a {
+  display: block;
+  color: var(--texto);
+  text-decoration: none;
+  padding: 9px 10px;
+  margin-bottom: 6px;
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+
+aside a:hover {
+  background: var(--hover);
+  color: var(--acento);
+}
+
+.theme-btn {
+  background: var(--tarjeta);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  padding: 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  width: 100%;
+}
+
+.theme-btn:hover {
+  background: var(--acento);
+  color: var(--btn-hover-txt);
+}
+
+/* Contenido derecho */
+.contenido {
+  margin-left: 240px;
+  flex: 1;
+  min-width: 0;
+  padding: 32px;
+  max-width: 1200px;
+}
+
+/* Cabecera */
+.hero {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  color: var(--acento);
+  font-size: 1.8rem;
+  margin-bottom: 6px;
+}
+
+.hero p {
+  color: var(--suave);
+}
+
+/* Cuadrícula de tarjetas */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 22px;
+}
+
+.card h2 {
+  color: var(--acento);
+  font-size: 1.25rem;
+  margin-bottom: 6px;
+}
+
+.card h3 {
+  font-size: 0.98rem;
+  margin: 16px 0 8px;
+  padding-left: 8px;
+  border-left: 3px solid var(--acento);
+}
+
+.card p {
+  color: var(--suave);
+  font-size: 0.92rem;
+  margin-bottom: 10px;
+}
+
+/* Código */
+pre {
+  background: var(--codigo-fondo);
+  border: 1px solid var(--borde);
+  padding: 12px 14px;
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+code {
+  color: var(--codigo);
+  font-family: monospace;
+  font-size: 0.86rem;
+}
+
+/* Tabla */
+.tabla-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+th, td {
+  border: 1px solid var(--borde);
+  padding: 10px 12px;
+  text-align: left;
+}
+
+th {
+  background: var(--codigo-fondo);
+  color: var(--acento);
+}
+
+tbody tr:nth-child(even) {
+  background: var(--hover);
+}
+
+/* Pie de página */
+footer {
+  margin-top: 24px;
+  background: var(--tarjeta);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 16px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--suave);
+}
+
+footer a {
+  color: var(--acento);
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+.feeds {
+  display: flex;
+  gap: 14px;
+}
+
+.feeds a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.icono {
+  width: 15px;
+  height: 15px;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+  }
+
+  aside {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--borde);
+  }
+
+  .contenido {
+    margin-left: 0;
+    padding: 20px;
+  }
+}

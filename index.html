@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wiki Técnica ASIR - Guía de Comandos</title>
+    <link rel="alternate" type="application/rss+xml" title="RSS de ASIR Wiki" href="rss.xml">
+    <link rel="alternate" type="application/atom+xml" title="Atom de ASIR Wiki" href="atom.xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="light.css">
+</head>
+<body>
+
+    <!-- Menú lateral izquierdo -->
+    <aside>
+        <div>
+            <div class="logo">~/asir-wiki</div>
+            <nav>
+                <ul>
+                    <li><a href="#linux-basico">1. Linux y Permisos</a></li>
+                    <li><a href="#redes-linux">2. Redes y DNS</a></li>
+                    <li><a href="#cisco">3. Redes Cisco (IOS)</a></li>
+                    <li><a href="#subnetting">4. Tabla de Subnetting</a></li>
+                </ul>
+            </nav>
+        </div>
+        <button id="theme-toggle" class="theme-btn">☀️ Modo Claro</button>
+    </aside>
+
+    <!-- Contenido principal -->
+    <div class="contenido">
+
+        <header class="hero">
+            <h1>Wiki Técnica ASIR</h1>
+            <p>Guía rápida de comandos, redes y administración de sistemas</p>
+        </header>
+
+        <!-- Tarjetas en cuadrícula de 2 columnas -->
+        <main class="grid">
+
+            <div class="card" id="linux-basico">
+                <h2>Linux &amp; Bash: Administración Básica</h2>
+                <p>Gestión de usuarios, permisos y servicios locales.</p>
+
+                <h3>Permisos y Propietarios</h3>
+                <pre><code># Hacer ejecutable un script
+chmod +x script.sh
+
+# Permisos recursivos en un directorio web
+sudo chmod -R 755 /var/www/html
+
+# Cambiar propietario y grupo
+sudo chown -R www-data:www-data /var/www/html</code></pre>
+
+                <h3>Servicios (Systemd)</h3>
+                <pre><code># Iniciar, detener o reiniciar servicios
+sudo systemctl start apache2
+sudo systemctl stop nginx
+sudo systemctl restart ssh
+
+# Comprobar estado y habilitar al inicio
+sudo systemctl status isc-dhcp-server
+sudo systemctl enable --now ufw</code></pre>
+            </div>
+
+            <div class="card" id="redes-linux">
+                <h2>Diagnóstico de Redes y DNS</h2>
+                <p>Comandos para verificar interfaces, rutas, DNS y conectividad.</p>
+
+                <h3>Interfaces y Conexiones</h3>
+                <pre><code># Ver interfaces de red e IPs
+ip a
+
+# Ver puertos en escucha (TCP/UDP)
+sudo ss -tulpn
+
+# Ver tabla de rutas
+ip route show</code></pre>
+
+                <h3>DNS y Trazado</h3>
+                <pre><code># Consultar registros DNS con dig
+dig @8.8.8.8 asir.es
+dig +short A example.com
+
+# Consultar DNS con nslookup
+nslookup
+> server 1.1.1.1
+> www.google.com
+
+# Trazar ruta y comprobar conectividad
+traceroute -n 8.8.8.8
+ping -c 4 192.168.1.1</code></pre>
+            </div>
+
+            <div class="card" id="cisco">
+                <h2>Redes Cisco (IOS)</h2>
+                <p>Configuración básica de interfaces y rutas estáticas.</p>
+
+                <h3>Configuración Global e Interfaces</h3>
+                <pre><code>enable
+configure terminal
+hostname R1
+
+! Configurar IP en interfaz
+interface GigabitEthernet0/0
+ ip address 192.168.1.1 255.255.255.0
+ description Enlace_LAN
+ no shutdown
+exit</code></pre>
+
+                <h3>Rutas Estáticas y Guardado</h3>
+                <pre><code>! Ruta estática por defecto
+ip route 0.0.0.0 0.0.0.0 192.168.1.254
+
+! Guardar configuración en NVRAM
+write memory
+! o: copy running-config startup-config</code></pre>
+            </div>
+
+            <div class="card" id="subnetting">
+                <h2>Tabla de Subnetting IPv4</h2>
+                <p>Prefijos CIDR, máscaras de subred y hosts utilizables.</p>
+
+                <div class="tabla-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Prefijo CIDR</th>
+                                <th>Máscara de Subred</th>
+                                <th>Hosts Utilizables</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>/24</td><td>255.255.255.0</td><td>254</td></tr>
+                            <tr><td>/25</td><td>255.255.255.128</td><td>126</td></tr>
+                            <tr><td>/26</td><td>255.255.255.192</td><td>62</td></tr>
+                            <tr><td>/27</td><td>255.255.255.224</td><td>30</td></tr>
+                            <tr><td>/28</td><td>255.255.255.240</td><td>14</td></tr>
+                            <tr><td>/29</td><td>255.255.255.248</td><td>6</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Pie de página -->
+        <footer>
+            <p>Desarrollado por <strong>Acisclo José Navarro Frías</strong> — <a href="https://github.com/cicloss-08" target="_blank">github.com/cicloss-08</a></p>
+            <div class="feeds">
+                <a href="rss.xml" target="_blank">
+                    <svg class="icono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1Z"/></svg>
+                    RSS
+                </a>
+                <a href="atom.xml" target="_blank">
+                    <svg class="icono" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="currentColor" d="M3.5 18.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5m.5-7.5c6.08 0 11 4.92 11 11h-3c0-4.41-3.59-8-8-8zm0-6C12.73 5 20 12.27 20 21h-3C17 13.82 11.18 8 4 8z"/></svg>
+                    Atom
+                </a>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
